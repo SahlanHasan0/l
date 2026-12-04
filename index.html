@@ -3746,14 +3746,19 @@ body.light-theme footer p { color: #5a728a; }
   .init-hand-icon {
     width: 31px !important;
     height: 35px !important;
-    transform-origin: 50% 20% !important;
+    /* The SVG artwork already points upward; pivot near the wrist, not the fingertip. */
+    transform-origin: 50% 84% !important;
     filter: drop-shadow(0 0 8px rgba(58,205,255,.72)) drop-shadow(2px 3px 0 rgba(7,45,91,.42)) !important;
-    animation: v15HandTap 1.45s cubic-bezier(.25,.7,.25,1) infinite !important;
+    animation: v15HandTapUp 1.45s cubic-bezier(.25,.7,.25,1) infinite !important;
+    will-change: transform;
   }
-  @keyframes v15HandTap {
-    0%,54%,100% { transform: translateY(-2px) rotate(180deg) scale(1); }
-    66% { transform: translateY(5px) rotate(180deg) scale(.94); }
-    78% { transform: translateY(-1px) rotate(180deg) scale(1.02); }
+  /* A gentle upward reach makes the finger point toward the Initialize button above it. */
+  @keyframes v15HandTapUp {
+    0%,100% { transform: translateY(2px) rotate(0deg) scale(1); }
+    38% { transform: translateY(-7px) rotate(-3deg) scale(1.035); }
+    54% { transform: translateY(-8px) rotate(0deg) scale(.985); }
+    70% { transform: translateY(-3px) rotate(2deg) scale(.99); }
+    84% { transform: translateY(-1px) rotate(0deg) scale(1.01); }
   }
   .init-hand-cue::after {
     left: 50% !important; right: auto !important; bottom: -11px !important;
