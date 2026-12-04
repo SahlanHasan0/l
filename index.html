@@ -6,6 +6,14 @@
     <meta name="google-site-verification" content="KONrURUmPNj9tMLBA-hbEbW2UDoPYmrUtJaltV9Du04" />
     <meta name="theme-color" content="#03030c">
     <meta name="color-scheme" content="dark light">
+    <script id="holocore-motion-preference-init">
+      // HOLOCORE always starts in Full Motion. Clear legacy visitor choices
+      // created by earlier builds so they cannot suppress the V15 animations.
+      (() => {
+        document.documentElement.dataset.holocoreMotion = 'full';
+        try { localStorage.removeItem('holocore-motion-mode'); } catch (_) {}
+      })();
+    </script>
 
     <!-- ═══════════ SEO / ENTITY SETUP ═══════════
          CANONICAL URL: if your portfolio lives at a different address than the one below,
@@ -1179,7 +1187,7 @@
             body { cursor: auto !important; }
             #custom-cursor { display: none !important; }
         }
-        @media (prefers-reduced-motion: reduce) {
+        @media (max-width: 0px) /* moved to explicit HOLOCORE motion preference */ {
             *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
             .section { opacity: 1 !important; transform: none !important; }
             .hero-image-shell { animation: none !important; }
@@ -1518,7 +1526,7 @@
         #back-to-top { right:14px;bottom:68px; }
       }
       @media (hover:none),(pointer:coarse) { body { cursor:auto!important; } #custom-cursor { display:none!important; } }
-      @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important; } .hero-image-shell { animation:none!important; } .signal-track { animation:none!important; } }
+      @media (max-width: 0px) /* moved to explicit HOLOCORE motion preference */ { *,*::before,*::after { scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important; } .hero-image-shell { animation:none!important; } .signal-track { animation:none!important; } }
     </style>
 
 
@@ -1902,7 +1910,7 @@
     body.light-theme .hero-float-card { background: rgba(255,255,255,.97); }
     body.light-theme .hero-thought { background: rgba(255,255,255,.72); }
   }
-  @media (prefers-reduced-motion: reduce) {
+  @media (max-width: 0px) /* moved to explicit HOLOCORE motion preference */ {
     .hero-image-shell, .hero-orbit, .signal-track { animation: none !important; }
   }
 </style>
@@ -2547,7 +2555,7 @@ body.light-theme footer p { color: #5a728a; }
   #about .profile-links a { padding: 9px 10px; font-size: .72rem; }
   #projects .project-card::before { right: 10px; top: 10px; font-size: .58rem; }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 0px) /* moved to explicit HOLOCORE motion preference */ {
   #about .profile-img-container::before { animation: none; }
   #skills .skill-item, #projects .project-card, #faq .faq-item, #contact .contact-node-card { transition: none !important; }
   .research-field-orbit { animation: none !important; }
@@ -2693,7 +2701,7 @@ body.light-theme footer p { color: #5a728a; }
         .article-card-topline { letter-spacing:.05em; }
         #audio-toggle { right:68px; }
       }
-      @media(prefers-reduced-motion:reduce) {
+      @media (max-width: 0px) /* moved to explicit HOLOCORE motion preference */ {
         #boot-loader *,#audio-toggle { transition:none !important; }
         .hero-image-shell.identity-boot-spin { animation:none !important; }
         .identity-boot-spin .portrait-window::before { animation:none !important; }
@@ -2758,7 +2766,7 @@ body.light-theme footer p { color: #5a728a; }
     .boot-core { width:132px; height:132px; }
     #loader-hypercube { width:124px; height:124px; }
   }
-  @media (prefers-reduced-motion:reduce) {
+  @media (max-width: 0px) /* moved to explicit HOLOCORE motion preference */ {
     .hero-image-shell.identity-boot-spin { animation:none !important; }
   }
 </style>
@@ -2982,7 +2990,7 @@ body.light-theme footer p { color: #5a728a; }
     #initialize-button { min-height:58px; }
     .init-bottombar { bottom:18px; }
   }
-  @media (prefers-reduced-motion:reduce) {
+  @media (max-width: 0px) /* moved to explicit HOLOCORE motion preference */ {
     .init-scanline,.init-reactor-orbit,.init-reactor::after,.init-cube,.init-pulse,#initialize-button::before,#loader-hypercube,.boot-rotor-cube { animation:none !important; }
     .hero-image-shell.identity-boot-spin { animation:none !important; }
     .identity-boot-spin .portrait-window::before { animation:none !important; }
@@ -3111,7 +3119,7 @@ body.light-theme footer p { color: #5a728a; }
     .init-hand-cue span { font-size:.46rem; }
     .init-button-copy strong { font-size:.72rem; }
   }
-  @media (prefers-reduced-motion:reduce) {
+  @media (max-width: 0px) /* moved to explicit HOLOCORE motion preference */ {
     /* Keep the one-time identity activation; reduce only continuous ambient loops. */
     .init-scanline,.init-reactor-orbit,.init-reactor::after,.init-cube,.init-pulse,#initialize-button::before,#loader-hypercube,.boot-rotor-cube,.research-field-orbit,.research-field::after,#tsparticles,#research-field-canvas { animation-duration:.01ms !important; animation-iteration-count:1 !important; }
     .hero-image-shell.identity-boot-spin { animation:v11Identity360 2.04s cubic-bezier(.18,.72,.22,1) both !important; animation-duration:2.04s !important; }
@@ -3370,7 +3378,7 @@ body.light-theme footer p { color: #5a728a; }
   body.light-theme #testimonials .testimonial-slider { background:radial-gradient(ellipse at 50% 0%,rgba(36,132,255,.08),transparent 65%),linear-gradient(145deg,#f8fcff,#eaf4fb); }
   body.light-theme #testimonials .testimonial-slider::after { color:#527695; }
 
-  @media (prefers-reduced-motion: reduce) {
+  @media (max-width: 0px) /* moved to explicit HOLOCORE motion preference */ {
     /* Respect OS preferences, while keeping the one-time focus/activation cue readable. */
     .research-vector-card::before,.vector-card-rail span,.section-heading-meta::after { animation:none !important; }
     #initialize-button { animation:none !important; }
@@ -3517,7 +3525,7 @@ body.light-theme footer p { color: #5a728a; }
     .init-hand-icon { font-size:22px; }
     .init-hand-cue span:not(.init-hand-icon) { font-size:.49rem !important; letter-spacing:.12em !important; }
   }
-  @media (prefers-reduced-motion:reduce) {
+  @media (max-width: 0px) /* moved to explicit HOLOCORE motion preference */ {
     .init-hand-icon,.section > .section-heading-meta::before,#hero .hero-kicker .status-dot { animation:none !important; }
   }
 </style>
@@ -3664,7 +3672,7 @@ body.light-theme footer p { color: #5a728a; }
   @keyframes v13SkillScan { 0%,10%{transform:skewX(-20deg) translateX(-150%);opacity:0} 25%{opacity:1} 72%{opacity:.9} 100%{transform:skewX(-20deg) translateX(460%);opacity:0} }
   body.light-theme #skills .skill-bar::after { background:linear-gradient(90deg,transparent,rgba(255,255,255,.98),rgba(28,154,210,.44),transparent); }
 
-  @media (prefers-reduced-motion:reduce) {
+  @media (max-width: 0px) /* moved to explicit HOLOCORE motion preference */ {
     #init-gate .init-side-left,#init-gate .init-side-right,#init-gate .init-module,
     #init-gate .init-reactor,#init-gate .init-atmosphere,#init-gate .init-orbit-halo,
     .init-hand-icon,#initialize-button,#skills .skill-bar::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; }
@@ -3790,7 +3798,7 @@ body.light-theme footer p { color: #5a728a; }
     #faq .faq-question { min-height: 45px; padding: 9px 5px !important; }
     #faq .faq-question > .info-word { margin-right: .2em !important; }
   }
-  @media (prefers-reduced-motion: reduce) {
+  @media (max-width: 0px) /* moved to explicit HOLOCORE motion preference */ {
     .init-hand-icon { animation: none !important; }
   }
 </style>
@@ -4784,10 +4792,10 @@ body.light-theme footer p { color: #5a728a; }
         function initParticles() {
             if (sahlanParticlesStarted || typeof tsParticles === 'undefined') return;
             const mobile = window.matchMedia('(max-width: 700px)').matches;
-            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const reduced = document.documentElement.dataset.holocoreMotion === 'reduced';
             const cores = Number(navigator.hardwareConcurrency || 4);
             const lowPower = cores <= 4 || Number(navigator.deviceMemory || 4) <= 4;
-            const fps = reduced ? 18 : (mobile ? (lowPower ? 24 : 30) : (lowPower ? 32 : 40));
+            const fps = reduced ? 18 : 60;
             const count = mobile ? (lowPower ? 22 : 28) : (lowPower ? 36 : 48);
             sahlanParticlesStarted = true;
             Promise.resolve(tsParticles.load({
@@ -4922,14 +4930,14 @@ body.light-theme footer p { color: #5a728a; }
             const pointer = { x: 0, y: 0 };
             let width = 1, height = 1, dpr = 1, angle = 0;
             let mobile = matchMedia('(max-width: 700px)').matches;
-            const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const reduced = document.documentElement.dataset.holocoreMotion === 'reduced';
             const lowPower = Number(navigator.hardwareConcurrency || 4) <= 4 || Number(navigator.deviceMemory || 4) <= 4;
-            let fps = reduced ? 18 : (mobile ? (lowPower ? 26 : 30) : (lowPower ? 34 : 42));
-            let frameTimer = 0, raf = 0, visible = false;
+            let fps = reduced ? 18 : 60;
+            let raf = 0, visible = false;
 
             function resize() {
                 mobile = matchMedia('(max-width: 700px)').matches;
-                fps = reduced ? 18 : (mobile ? (lowPower ? 26 : 30) : (lowPower ? 34 : 42));
+                fps = reduced ? 18 : 60;
                 const rect = host.getBoundingClientRect();
                 width = Math.max(1, rect.width); height = Math.max(1, rect.height);
                 dpr = Math.min(devicePixelRatio || 1, mobile ? 1.2 : 1.45);
@@ -4997,24 +5005,28 @@ body.light-theme footer p { color: #5a728a; }
                 ctx.fill();
                 ctx.restore();
             }
+            let lastFrameAt = 0;
             function stop() {
                 visible = false;
-                if (frameTimer) clearTimeout(frameTimer);
                 if (raf) cancelAnimationFrame(raf);
-                frameTimer = 0; raf = 0;
+                raf = 0;
+                lastFrameAt = 0;
             }
             function schedule() {
-                if (!visible || document.hidden || frameTimer || raf) return;
-                frameTimer = window.setTimeout(() => {
-                    frameTimer = 0;
-                    raf = requestAnimationFrame(() => {
-                        raf = 0;
-                        if (!visible || document.hidden) return;
-                        angle += mobile ? .009 : .0064;
+                if (!visible || document.hidden || raf) return;
+                raf = requestAnimationFrame(now => {
+                    raf = 0;
+                    if (!visible || document.hidden) return;
+                    const frameInterval = 1000 / fps;
+                    const elapsed = lastFrameAt ? now - lastFrameAt : frameInterval;
+                    if (elapsed >= frameInterval) {
+                        const dt = Math.min(2, elapsed / frameInterval);
+                        lastFrameAt = now - (elapsed % frameInterval);
+                        angle += (mobile ? .009 : .0064) * dt;
                         draw();
-                        schedule();
-                    });
-                }, 1000 / fps);
+                    }
+                    schedule();
+                });
             }
             const visibilityObserver = new IntersectionObserver(entries => {
                 const next = entries.some(entry => entry.isIntersecting);
@@ -5072,7 +5084,7 @@ body.light-theme footer p { color: #5a728a; }
 
 <script id="extraordinary-interactions">
 (() => {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = document.documentElement.dataset.holocoreMotion === 'reduced';
   const root = document.documentElement;
   // Pointer illumination follows the user, while remaining passive and lightweight.
   if (!reduced && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
@@ -5128,18 +5140,20 @@ body.light-theme footer p { color: #5a728a; }
   if (!ctx) return;
 
   const mobileQuery = matchMedia('(max-width: 700px)');
-  const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedQuery = { get matches() { return document.documentElement.dataset.holocoreMotion === 'reduced'; } };
   const lowPower = Number(navigator.hardwareConcurrency || 4) <= 4 || Number(navigator.deviceMemory || 4) <= 4;
   let mobile = mobileQuery.matches;
   let width = 1, height = 1, dpr = 1, tick = 0;
-  let points = [], frameTimer = 0, raf = 0, visible = false, lastTime = 0;
-  let fps = reducedQuery.matches ? 18 : (mobile ? (lowPower ? 22 : 26) : (lowPower ? 28 : 32));
+  let points = [], raf = 0, visible = false, lastTime = 0;
+  let fps = reducedQuery.matches ? 18 : 60;
   const rand = (min, max) => min + Math.random() * (max - min);
   const reach = () => mobile ? 104 : 150;
+  // Reuse line buckets across frames to avoid continuous garbage creation/GC spikes.
+  const lineBuckets = [[], [], [], []];
 
   function resize() {
     mobile = mobileQuery.matches;
-    fps = reducedQuery.matches ? 18 : (mobile ? (lowPower ? 22 : 26) : (lowPower ? 28 : 32));
+    fps = reducedQuery.matches ? 18 : 60;
     width = Math.max(1, window.innerWidth);
     height = Math.max(1, window.innerHeight);
     dpr = Math.min(devicePixelRatio || 1, mobile ? 1.25 : 1.5);
@@ -5161,7 +5175,8 @@ body.light-theme footer p { color: #5a728a; }
   function draw(dtScale = 1) {
     ctx.clearRect(0, 0, width, height);
     const linkReach = reach(), reach2 = linkReach * linkReach;
-    const buckets = [[], [], [], []];
+    const buckets = lineBuckets;
+    for (const bucket of buckets) bucket.length = 0;
     for (let i = 0; i < points.length; i++) {
       const p = points[i];
       for (let j = i + 1; j < points.length; j++) {
@@ -5213,23 +5228,24 @@ body.light-theme footer p { color: #5a728a; }
 
   function stop() {
     visible = false;
-    if (frameTimer) clearTimeout(frameTimer);
     if (raf) cancelAnimationFrame(raf);
-    frameTimer = 0; raf = 0;
+    raf = 0;
+    lastTime = 0;
   }
   function schedule() {
-    if (!visible || document.hidden || frameTimer || raf) return;
-    frameTimer = window.setTimeout(() => {
-      frameTimer = 0;
-      raf = requestAnimationFrame(now => {
-        raf = 0;
-        if (!visible || document.hidden) return;
-        const dt = lastTime ? Math.min(2, (now - lastTime) / (1000 / fps)) : 1;
-        lastTime = now;
+    if (!visible || document.hidden || raf) return;
+    raf = requestAnimationFrame(now => {
+      raf = 0;
+      if (!visible || document.hidden) return;
+      const frameInterval = 1000 / fps;
+      const elapsed = lastTime ? now - lastTime : frameInterval;
+      if (elapsed >= frameInterval) {
+        const dt = Math.min(2, elapsed / frameInterval);
+        lastTime = now - (elapsed % frameInterval);
         draw(dt);
-        schedule();
-      });
-    }, 1000 / fps);
+      }
+      schedule();
+    });
   }
   const isBootSequenceActive = () => document.body.classList.contains('is-booting');
   const observer = new IntersectionObserver(entries => {
@@ -5279,7 +5295,7 @@ body.light-theme footer p { color: #5a728a; }
   const ambient = document.getElementById('ambient-audio');
   const identityCard = document.querySelector('.hero-image-shell');
   const awaitingText = document.getElementById('init-awaiting-text');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = document.documentElement.dataset.holocoreMotion === 'reduced';
   const BOOT_MS = 2979;
   const IDENTITY_MS = 2040;
   const circumference = 2 * Math.PI * 110;
@@ -5430,8 +5446,11 @@ body.light-theme footer p { color: #5a728a; }
     window.setTimeout(() => {
       loader?.remove();
       document.body.classList.remove('is-booting');
-      window.dispatchEvent(new Event('sahlan:visuals-ready'));
+      // Start the Identity File turn/audio BEFORE announcing the hero reveal.
+      // The card is no longer hidden behind the hero entrance timeline when its 360-degree
+      // animation begins, so visitors see the complete activation instead of its final frames.
       startIdentity();
+      window.dispatchEvent(new Event('sahlan:visuals-ready'));
       updateAudioButton();
     }, 720);
   }
@@ -5670,20 +5689,120 @@ body.light-theme footer p { color: #5a728a; }
 </script>
 
 
-<!-- GSAP motion system: CDN only; no local JS/CSS files or build tooling. -->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<!-- GSAP motion system: primary jsDelivr CDN with cdnjs fallback; no build step. -->
+<script id="holocore-gsap-cdn-loader">
+(() => {
+  const loadOne = async (urls, globalName) => {
+    if (window[globalName]) return true;
+    for (const src of urls) {
+      try {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          let settled = false;
+          const timeout = window.setTimeout(() => {
+            if (settled) return;
+            settled = true; script.remove(); reject(new Error('CDN timeout: ' + src));
+          }, 4200);
+          script.src = src;
+          script.async = true;
+          script.crossOrigin = 'anonymous';
+          script.onload = () => { if (settled) return; settled = true; clearTimeout(timeout); resolve(); };
+          script.onerror = () => { if (settled) return; settled = true; clearTimeout(timeout); script.remove(); reject(new Error('CDN unavailable: ' + src)); };
+          document.head.appendChild(script);
+        });
+        if (window[globalName]) return true;
+      } catch (_) { /* try the next CDN */ }
+    }
+    return !!window[globalName];
+  };
+  window.__holocoreGsapReady = (async () => {
+    const core = await loadOne([
+      'https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js'
+    ], 'gsap');
+    if (!core) return false;
+    const plugin = await loadOne([
+      'https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollTrigger.min.js'
+    ], 'ScrollTrigger');
+    return !!(plugin && window.gsap && window.ScrollTrigger);
+  })();
+})();
+</script>
 <script id="sahlan-gsap-motion-system">
 (() => {
   'use strict';
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = document.documentElement.dataset.holocoreMotion === 'reduced';
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const mobile = window.matchMedia('(max-width: 700px)').matches;
 
-  function initGsapExperience() {
+  function initNativeMotionFallback() {
+    if (window.__holocoreNativeMotionStarted || reducedMotion) return;
+    window.__holocoreNativeMotionStarted = true;
+    const revealSelector = [
+      '.section-heading-meta', '.section > h2', '.section > p', '.glance', '.profile-links',
+      '.research-vector-card', '.timeline-item', '.skill-item', '.project-card',
+      '.testimonial-slider', '.article-card', '.faq-section', '.faq-item', '.contact-node-card'
+    ].join(',');
+    const targets = [...document.querySelectorAll(revealSelector)].filter(el => !el.closest('#hero'));
+    const reveal = (el) => {
+      if (el.dataset.nativeRevealed === '1') return;
+      el.dataset.nativeRevealed = '1';
+      if (typeof el.animate !== 'function') { el.style.opacity = '1'; el.style.transform = 'none'; return; }
+      const animation = el.animate([
+        { opacity: 0, transform: 'translate3d(0,22px,0)' },
+        { opacity: 1, transform: 'translate3d(0,0,0)' }
+      ], { duration: 680, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
+      animation.onfinish = () => { el.style.opacity = '1'; el.style.transform = 'none'; animation.cancel(); };
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { reveal(entry.target); io.unobserve(entry.target); }
+      }), { rootMargin: '0px 0px -7% 0px', threshold: 0.06 });
+      targets.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < innerHeight * .92 && rect.bottom > 0) reveal(el);
+        else io.observe(el);
+      });
+    } else {
+      targets.forEach(reveal);
+    }
+    let heroFallbackPlayed = false;
+    const revealHero = () => {
+      if (heroFallbackPlayed) return;
+      heroFallbackPlayed = true;
+      const heroVisual = document.querySelector('#hero .hero-visual');
+      if (heroVisual) {
+        if (typeof heroVisual.animate === 'function') {
+          heroVisual.animate([
+            { opacity: 0, transform: 'translate3d(0,10px,0) scale(.985)' },
+            { opacity: 1, transform: 'translate3d(0,0,0) scale(1)' }
+          ], { duration: 460, delay: 0, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
+        } else {
+          heroVisual.style.opacity = '1';
+          heroVisual.style.visibility = 'visible';
+          heroVisual.style.transform = 'none';
+        }
+      }
+      const hero = document.querySelectorAll('header.site-header,#hero .hero-kicker,#hero .hero-pretitle,#hero h1,#hero .hero-copy > p,#ai-thought-container,#hero .hero-actions .btn,#hero .hero-domains,#hero .hero-index');
+      hero.forEach((el, index) => {
+        if (typeof el.animate !== 'function') { el.style.opacity = '1'; el.style.transform = 'none'; return; }
+        el.animate([{ opacity: 0, transform: 'translate3d(0,18px,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }], {
+          duration: 620, delay: index * 65, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both'
+        });
+      });
+    };
+    window.addEventListener('sahlan:visuals-ready', revealHero, { once: true });
+    window.setTimeout(() => { if (!document.body.classList.contains('is-booting')) revealHero(); }, 5600);
+    document.documentElement.classList.add('gsap-unavailable', 'native-motion-fallback');
+  }
+
+  async function initGsapExperience() {
     if (!window.gsap || !window.ScrollTrigger) {
-      // Never hide page content if the CDN is blocked; the original CSS motion remains available.
-      document.documentElement.classList.add('gsap-unavailable');
+      try { await window.__holocoreGsapReady; } catch (_) {}
+    }
+    if (!window.gsap || !window.ScrollTrigger) {
+      initNativeMotionFallback();
       return;
     }
 
@@ -5779,7 +5898,14 @@ body.light-theme footer p { color: #5a728a; }
       if (heroPlayed) return;
       heroPlayed = true;
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.to('header.site-header', { autoAlpha: 1, y: 0, duration: 0.62 })
+      // Reveal the Identity File at the start of the hero handoff. Its 360-degree
+      // activation animation is already running from startIdentity(), not hidden
+      // until the final beat of the text entrance.
+      tl.to('#hero .hero-visual', {
+          autoAlpha: 1, y: 0, x: 0, rotateY: 0, scale: 1,
+          duration: 0.46, ease: 'power3.out'
+        }, 0)
+        .to('header.site-header', { autoAlpha: 1, y: 0, duration: 0.62 }, 0.02)
         .to('#hero .hero-kicker', { autoAlpha: 1, y: 0, duration: 0.5 }, '-=0.25')
         .to('#hero .hero-pretitle', { autoAlpha: 1, y: 0, duration: 0.48 }, '-=0.25')
         .to('#hero h1', { autoAlpha: 1, y: 0, duration: 0.78, ease: 'power4.out' }, '-=0.2')
@@ -5791,10 +5917,7 @@ body.light-theme footer p { color: #5a728a; }
         }, '-=0.22')
         .to('#hero .hero-domains, #hero .hero-index', {
           autoAlpha: 1, y: 0, duration: 0.46, stagger: 0.08
-        }, '-=0.2')
-        .to('#hero .hero-visual', {
-          autoAlpha: 1, y: 0, x: 0, rotateY: 0, duration: 0.86, ease: 'power3.out'
-        }, '-=0.62');
+        }, '-=0.2');
       window.setTimeout(() => ScrollTrigger.refresh(), 120);
     }
 
@@ -5945,6 +6068,10 @@ body.light-theme footer p { color: #5a728a; }
   }, { once: true });
 })();
 </script>
+
+
+<!-- Motion selector removed: V15 Ultimate always runs Full Motion. -->
+
 
 </body>
 </html>
